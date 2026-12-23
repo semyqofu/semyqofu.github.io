@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>semyqofu — приложения для жизни и души · Material 3 Expressive</title>
+  <meta name="description" content="semyqofu — разработчик. Делаю приложения на Kotlin, Jetpack Compose (Material 3 Expressive) и C11 для Wayland: полезные для себя, друзей и просто для души.">
+  <meta name="theme-color" content="#4E42C9" id="metaThemeColor">
+  <link rel="icon" type="image/png" href="assets/avatar-cookie.png">
+  <link rel="apple-touch-icon" href="assets/avatar-cookie.png">
+  <meta property="og:title" content="semyqofu — dev hub">
+  <meta property="og:description" content="Интерактивный терминал whoami и каталог проектов: Alias You, SSWI, Secuex, Exprule и Exschool.">
+  <meta property="og:type" content="website">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('semyqofu-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      var savedPalette = localStorage.getItem('semyqofu-palette');
+      if (savedPalette === 'indigo' || savedPalette === 'mint' || savedPalette === 'terracotta' || savedPalette === 'sky') {
+        document.documentElement.setAttribute('data-palette', savedPalette);
+      } else {
+        document.documentElement.setAttribute('data-palette', 'indigo');
+      }
+    } catch (_) {
+      document.documentElement.setAttribute('data-palette', 'indigo');
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+  <!-- Decorative MD3 Expressive backdrop shapes -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--primary"></div>
+    <div class="ambient-orb ambient-orb--secondary"></div>
+    <svg class="ambient-shape ambient-shape--top" viewBox="0 0 108 108">
+      <path d="M54.00,21.50C57.63,21.50 58.89,27.58 63.06,29.10C67.24,30.62 72.11,26.77 74.89,29.10C77.67,31.43 74.73,36.90 76.95,40.75C79.17,44.60 85.38,44.79 86.01,48.36C86.64,51.93 80.87,54.22 80.10,58.60C79.33,62.98 83.96,67.11 82.15,70.25C80.33,73.39 74.44,71.44 71.03,74.30C67.63,77.16 68.52,83.30 65.12,84.54C61.71,85.78 58.45,80.50 54.00,80.50C49.55,80.50 46.29,85.78 42.88,84.54C39.48,83.30 40.37,77.16 36.97,74.30C33.56,71.44 27.67,73.39 25.85,70.25C24.04,67.11 28.67,62.98 27.90,58.60C27.13,54.22 21.36,51.93 21.99,48.36C22.62,44.79 28.83,44.60 31.05,40.75C33.27,36.90 30.33,31.43 33.11,29.10C35.89,26.77 40.76,30.62 44.94,29.10C49.11,27.58 50.37,21.50 54.00,21.50Z"/>
+    </svg>
+    <svg class="ambient-shape ambient-shape--bottom" viewBox="0 0 200 200">
+      <path d="M198.7,100.0L197.7,106.4L194.0,112.4L186.4,117.2L177.0,120.6L170.4,123.9L169.7,128.9L174.0,136.5L178.6,145.4L180.0,153.5L178.0,159.9L174.1,165.0L168.8,168.8L161.3,169.9L151.9,167.7L143.0,164.3L136.9,164.0L134.2,169.4L132.7,178.8L129.9,188.0L125.2,193.9L119.2,196.7L112.8,197.5L106.3,196.0L100.0,190.7L94.6,182.3L90.1,174.8L85.5,172.9L79.4,177.0L71.7,183.4L63.7,187.6L56.7,187.8L50.7,185.5L45.6,181.4L42.3,175.2L41.9,166.3L43.6,156.4L44.1,149.0L40.1,146.0L31.4,145.8L21.4,145.4L13.7,142.6L9.1,137.6L6.6,131.7L6.1,125.2L8.8,118.1L15.4,111.1L22.8,105.1L26.1,100.0L22.8,94.9L15.4,88.9L8.8,81.9L6.1,74.8L6.6,68.3L9.1,62.4L13.7,57.4L21.4,54.6L31.4,54.2L40.1,54.0L44.1,51.0L43.6,43.6L41.9,33.7L42.3,24.8L45.6,18.6L50.7,14.5L56.7,12.2L63.7,12.4L71.7,16.6L79.4,23.0L85.5,27.1L90.1,25.2L94.6,17.7L100.0,9.3L106.3,4.0L112.8,2.5L119.2,3.3L125.2,6.1L129.9,12.0L132.7,21.2L134.2,30.6L136.9,36.0L143.0,35.7L151.9,32.3L161.3,30.1L168.8,31.2L174.1,35.0L178.0,40.1L180.0,46.5L178.6,54.6L174.0,63.5L169.7,71.1L170.4,76.1L177.0,79.4L186.4,82.8L194.0,87.6L197.7,93.6Z"/>
+    </svg>
+  </div>
+
+  <!-- Top App Bar (MD3 Expressive Floating Pill) -->
+  <header class="top-bar-wrap">
+    <nav class="top-bar" aria-label="Основная навигация">
+      <a class="brand" href="#top">
+        <img class="brand__icon" src="assets/avatar-cookie.png" alt="" width="38" height="38">
+        <span class="brand__name">semyqofu</span>
+      </a>
+
+      <div class="top-bar__links">
+        <a class="nav-link" href="#terminal" data-i18n="nav.terminal">Терминал</a>
+        <a class="nav-link" href="#projects" data-i18n="nav.projects">Проекты</a>
+        <a class="nav-link" href="#about" data-i18n="nav.about">Подход</a>
+      </div>
+
+      <div class="top-bar__actions">
+        <button type="button" class="md-icon-btn" id="paletteCycleBtn" aria-label="Сменить палитру" title="Палитра">
+          <span class="accent-dot" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="md-icon-btn" id="langToggle" aria-label="Switch language" title="RU / EN">
+          <span class="lang-badge" id="langLabel">EN</span>
+        </button>
+        <button type="button" class="md-icon-btn" id="themeToggle" aria-label="Переключить тему" title="Тема">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="md-btn md-btn--filled md-btn--compact top-bar__github" href="https://github.com/semyqofu" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+          </svg>
+          <span class="top-bar__github-label">GitHub</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="page-shell">
+    <!-- Hero Section -->
+    <section class="hero" id="terminal" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <div class="eyebrow-chip">
+          <svg class="eyebrow-chip__shape" viewBox="0 0 108 108" aria-hidden="true">
+            <path fill="currentColor" d="M54.00,21.50C57.63,21.50 58.89,27.58 63.06,29.10C67.24,30.62 72.11,26.77 74.89,29.10C77.67,31.43 74.73,36.90 76.95,40.75C79.17,44.60 85.38,44.79 86.01,48.36C86.64,51.93 80.87,54.22 80.10,58.60C79.33,62.98 83.96,67.11 82.15,70.25C80.33,73.39 74.44,71.44 71.03,74.30C67.63,77.16 68.52,83.30 65.12,84.54C61.71,85.78 58.45,80.50 54.00,80.50C49.55,80.50 46.29,85.78 42.88,84.54C39.48,83.30 40.37,77.16 36.97,74.30C33.56,71.44 27.67,73.39 25.85,70.25C24.04,67.11 28.67,62.98 27.90,58.60C27.13,54.22 21.36,51.93 21.99,48.36C22.62,44.79 28.83,44.60 31.05,40.75C33.27,36.90 30.33,31.43 33.11,29.10C35.89,26.77 40.76,30.62 44.94,29.10C49.11,27.58 50.37,21.50 54.00,21.50Z"/>
+          </svg>
+          <span data-i18n="hero.eyebrow">Material 3 Expressive · Android &amp; Linux · dev hub</span>
+        </div>
+
+        <h1 id="hero-title" class="hero__title" data-i18n="hero.title">
+          Привет, я semyqofu — начинающий разработчик
+        </h1>
+
+        <p class="hero__subtitle" data-i18n="hero.subtitle">
+          Пишу лёгкие и живые приложения на <strong>Kotlin</strong>, <strong>Jetpack Compose</strong> (Material 3 Expressive) и нативном <strong>C11</strong> для Linux Wayland. Попробуйте интерактивный терминал — нажмите <code>whoami</code>, чтобы познакомиться ближе.
+        </p>
+
+        <div class="hero__actions">
+          <button type="button" class="md-btn md-btn--filled md-btn--xl" id="heroWhoamiBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"></polyline>
+              <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <span data-i18n="hero.whoami">Запустить whoami</span>
+          </button>
+
+          <a class="md-btn md-btn--tonal md-btn--xl" href="#projects">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            </svg>
+            <span data-i18n="hero.projectsBtn">Мои проекты</span>
+          </a>
+        </div>
+
+        <dl class="hero__stats" aria-label="Краткая сводка">
+          <div class="stat-pill">
+            <dt data-i18n="stats.projectsLabel">Проекты</dt>
+            <dd>5 apps</dd>
+          </div>
+          <div class="stat-pill">
+            <dt data-i18n="stats.stackLabel">Стек</dt>
+            <dd>Kotlin · C11</dd>
+          </div>
+          <div class="stat-pill">
+            <dt data-i18n="stats.designLabel">Стиль</dt>
+            <dd>M3E · Spring</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Interactive MD3 Expressive Terminal App Frame -->
+      <div class="hero__stage">
+        <div class="stage-backdrop" aria-hidden="true">
+          <svg class="stage-cookie" viewBox="0 0 200 200">
+            <path fill="currentColor" d="M198.7,100.0L198.5,106.5L197.6,112.9L195.9,119.1L193.1,124.9L188.8,130.2L183.2,134.5L176.5,137.7L169.2,140.0L162.0,141.5L155.6,142.7L150.4,144.2L146.6,146.6L144.2,150.4L142.7,155.6L141.5,162.0L140.0,169.2L137.7,176.5L134.5,183.2L130.2,188.8L124.9,193.1L119.1,195.9L112.9,197.6L106.5,198.5L100.0,198.7L93.5,198.5L87.1,197.6L80.9,195.9L75.1,193.1L69.8,188.8L65.5,183.2L62.3,176.5L60.0,169.2L58.5,162.0L57.3,155.6L55.8,150.4L53.4,146.6L49.6,144.2L44.4,142.7L38.0,141.5L30.8,140.0L23.5,137.7L16.8,134.5L11.2,130.2L6.9,124.9L4.1,119.1L2.4,112.9L1.5,106.5L1.3,100.0L1.5,93.5L2.4,87.1L4.1,80.9L6.9,75.1L11.2,69.8L16.8,65.5L23.5,62.3L30.8,60.0L38.0,58.5L44.4,57.3L49.6,55.8L53.4,53.4L55.8,49.6L57.3,44.4L58.5,38.0L60.0,30.8L62.3,23.5L65.5,16.8L69.8,11.2L75.1,6.9L80.9,4.1L87.1,2.4L93.5,1.5L100.0,1.3L106.5,1.5L112.9,2.4L119.1,4.1L124.9,6.9L130.2,11.2L134.5,16.8L137.7,23.5L140.0,30.8L141.5,38.0L142.7,44.4L144.2,49.6L146.6,53.4L150.4,55.8L155.6,57.3L162.0,58.5L169.2,60.0L176.5,62.3L183.2,65.5L188.8,69.8L193.1,75.1L195.9,80.9L197.6,87.1L198.5,93.5Z"/>
+          </svg>
+        </div>
+
+        <div class="stage-column">
+          <div class="demo-phone" role="region" aria-label="Интерактивный терминал semyqofu">
+            <!-- Terminal Header -->
+            <div class="term-header">
+              <div class="term-header__left">
+                <img src="assets/avatar-cookie.png" alt="" width="30" height="30" class="term-avatar">
+                <div class="term-header__meta">
+                  <strong class="term-title">semyqofu@hub:~</strong>
+                  <span class="term-status">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span data-i18n="term.status">zsh · interactive</span>
+                  </span>
+                </div>
+              </div>
+              <div class="term-header__actions">
+                <button type="button" class="term-icon-btn" id="termClearTopBtn" aria-label="Очистить терминал" title="clear">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6M14 11v6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Scrollable Terminal Output -->
+            <div class="term-screen" id="termScreen">
+              <div class="term-output" id="termOutput" role="log" aria-live="polite" aria-label="Вывод терминала"></div>
+            </div>
+
+            <!-- Quick Command Chips -->
+            <div class="term-chips" role="toolbar" aria-label="Быстрые команды терминала">
+              <button type="button" class="term-chip term-chip--primary" data-cmd="whoami">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"></path>
+                </svg>
+                <span>whoami</span>
+              </button>
+              <button type="button" class="term-chip" data-cmd="ls projects">ls projects</button>
+              <button type="button" class="term-chip" data-cmd="stack">stack</button>
+              <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
+              <button type="button" class="term-chip" data-cmd="help">help</button>
+              <button type="button" class="term-chip" data-cmd="clear">clear</button>
+            </div>
+
+            <!-- Interactive Input Form -->
+            <form class="term-input-bar" id="termForm" autocomplete="off">
+              <span class="term-prompt-symbol" aria-hidden="true">❯</span>
+              <label for="termInput" class="sr-only" data-i18n="term.inputLabel">Команда терминала</label>
+              <input
+                type="text"
+                id="termInput"
+                class="term-input"
+                placeholder="Введи whoami или help…"
+                data-i18n-placeholder="term.placeholder"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+              >
+              <button type="submit" class="term-send-btn" aria-label="Выполнить команду" title="Enter">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 10 4 15 9 20"></polyline>
+                  <path d="M20 4v7a4 4 0 0 1-4 4H4"></path>
+                </svg>
+              </button>
+            </form>
+          </div>
+          <p class="stage-caption" data-i18n="term.caption">
+            Нажмите <strong>whoami</strong> или введите свою команду — поддерживаются история (↑/↓) и <code>Tab</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Bento Grid Section -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section__head section__head--row">
+        <div>
+          <span class="section__kicker" data-i18n="projects.kicker">Проекты</span>
+          <h2 id="projects-title" class="section__title" data-i18n="projects.title">
+            Сделано с вниманием к деталям
+          </h2>
+          <p class="section__lead" data-i18n="projects.lead">
+            Инструменты для повседневных задач, общения, игр в компании и уютного Linux-десктопа — все с открытым исходным кодом.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Фильтр проектов по платформе">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true" data-i18n="projects.filterAll">Все · 5</button>
+          <button type="button" class="filter-chip" data-filter="android" aria-pressed="false" data-i18n="projects.filterAndroid">Android · 4</button>
+          <button type="button" class="filter-chip" data-filter="linux" aria-pressed="false" data-i18n="projects.filterLinux">Linux · 1</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- 1. Exschool -->
+        <article class="project-card reveal" data-platform="android" style="--card-accent: var(--accent-exschool);">
+          <div class="project-card__top">
+            <div class="project-icon-wrap">
+              <img src="assets/icons/exschool.svg" alt="Иконка Exschool" width="44" height="44" loading="lazy">
+            </div>
+            <div class="project-badges">
+              <span class="m3-chip m3-chip--tonal">Android 7+</span>
+              <span class="m3-chip">v1.0.0</span>
+            </div>
+          </div>
+
+          <h3 class="project-card__title">Exschool</h3>
+          <p class="project-card__desc" data-i18n="proj.exschool.desc">
+            Лёгкий клиент для электронного дневника «Моя школа» (gosuslugi.ru/school) в дизайне M3 Expressive: расписание со свайпами, домашние задания с морфингом карточек, оценки с весами, посещаемость и шифрование сессии AES-256-GCM.
+          </p>
+
+          <div class="chip-row">
+            <span class="m3-chip">Kotlin</span>
+            <span class="m3-chip">Jetpack Compose</span>
+            <span class="m3-chip">AES-256-GCM</span>
+          </div>
+
+          <div class="project-card__actions">
+            <a class="md-btn md-btn--filled md-btn--compact" href="https://semyqofu.github.io/exschool/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="projects.openSite">Открыть сайт</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a class="md-btn md-btn--outlined md-btn--compact" href="https://github.com/semyqofu/exschool" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Secuex -->
+        <article class="project-card reveal" data-platform="android" style="--card-accent: var(--accent-secuex);">
+          <div class="project-card__top">
+            <div class="project-icon-wrap">
+              <img src="assets/icons/secuex.svg" alt="Иконка Secuex" width="44" height="44" loading="lazy">
+            </div>
+            <div class="project-badges">
+              <span class="m3-chip m3-chip--tonal">Android 8+</span>
+              <span class="m3-chip">v0.2.0</span>
+            </div>
+          </div>
+
+          <h3 class="project-card__title">Secuex</h3>
+          <p class="project-card__desc" data-i18n="proj.secuex.desc">
+            Matrix-клиент на чистом Kotlin без тяжёлого Rust SDK: оптимистичная отправка, экспериментальный Olm/Megolm E2EE, фоновый онлайн и уведомления, свои папки, смена языка без моргания и настроенный LRA-виброотклик.
+          </p>
+
+          <div class="chip-row">
+            <span class="m3-chip">Pure Kotlin</span>
+            <span class="m3-chip">Olm / Megolm</span>
+            <span class="m3-chip">LRA Haptics</span>
+          </div>
+
+          <div class="project-card__actions">
+            <a class="md-btn md-btn--filled md-btn--compact" href="https://semyqofu.github.io/secuex/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="projects.openSite">Открыть сайт</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a class="md-btn md-btn--outlined md-btn--compact" href="https://github.com/semyqofu/secuex" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. Alias You -->
+        <article class="project-card reveal" data-platform="android" style="--card-accent: var(--accent-aliasyou);">
+          <div class="project-card__top">
+            <div class="project-icon-wrap">
+              <img src="assets/icons/aliasyou.svg" alt="Иконка Alias You" width="44" height="44" loading="lazy">
+            </div>
+            <div class="project-badges">
+              <span class="m3-chip m3-chip--tonal">Android 7+</span>
+              <span class="m3-chip">v2.2.2</span>
+            </div>
+          </div>
+
+          <h3 class="project-card__title">Alias You</h3>
+          <p class="project-card__desc" data-i18n="proj.aliasyou.desc">
+            Яркая игра в слова для компании со свайпами и пружинной физикой M3E. Генерирует уникальные колоды через Google Gemini и Сбер GigaChat, либо работает полностью офлайн с базой из 10 000+ слов (RU/EN, 5 уровней).
+          </p>
+
+          <div class="chip-row">
+            <span class="m3-chip">Gemini &amp; GigaChat</span>
+            <span class="m3-chip">10 000+ слов</span>
+            <span class="m3-chip">RU / EN</span>
+          </div>
+
+          <div class="project-card__actions">
+            <a class="md-btn md-btn--filled md-btn--compact" href="https://semyqofu.github.io/AliasYou/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="projects.openSite">Открыть сайт</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a class="md-btn md-btn--outlined md-btn--compact" href="https://github.com/semyqofu/AliasYou" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. SSWI (Featured wide card) -->
+        <article class="project-card project-card--wide reveal" data-platform="linux" style="--card-accent: var(--accent-sswi);">
+          <div class="project-card__top">
+            <div class="project-icon-wrap">
+              <img src="assets/icons/sswi.svg" alt="Иконка SSWI" width="44" height="44" loading="lazy">
+            </div>
+            <div class="project-badges">
+              <span class="m3-chip m3-chip--tonal">Linux · Wayland</span>
+              <span class="m3-chip">C11 · Cairo</span>
+            </div>
+          </div>
+
+          <h3 class="project-card__title">SSWI — System Season Weather Interactive</h3>
+          <p class="project-card__desc" data-i18n="proj.sswi.desc">
+            Лёгкий нативный сезонный оверлей на C11 для Hyprland и композиторов с wlr-layer-shell. Зима с сугробами, интерактивными снеговиками, трактором и салютом; весенняя сакура; летний луг с бабочками, одуванчиками и светлячками; осенний листопад и дождь. VSync, 0.0% CPU на паузе, трей и CLI.
+          </p>
+
+          <div class="chip-row">
+            <span class="m3-chip">C11</span>
+            <span class="m3-chip">Hyprland / Wayland</span>
+            <span class="m3-chip">gtk-layer-shell</span>
+            <span class="m3-chip" data-i18n="proj.sswi.chipSeasons">4 сезона</span>
+          </div>
+
+          <div class="project-card__actions">
+            <a class="md-btn md-btn--filled md-btn--compact" href="https://semyqofu.github.io/sswi" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="projects.openSite">Открыть сайт</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a class="md-btn md-btn--outlined md-btn--compact" href="https://github.com/semyqofu/sswi" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. Exprule -->
+        <article class="project-card reveal" data-platform="android" style="--card-accent: var(--accent-exprule);">
+          <div class="project-card__top">
+            <div class="project-icon-wrap">
+              <img src="assets/icons/exprule.svg" alt="Иконка Exprule" width="44" height="44" loading="lazy">
+            </div>
+            <div class="project-badges">
+              <span class="m3-chip m3-chip--tonal">Android 7+</span>
+              <span class="m3-chip">v1.0.0</span>
+              <span class="m3-chip m3-chip--warn">18+</span>
+            </div>
+          </div>
+
+          <h3 class="project-card__title">Exprule</h3>
+          <p class="project-card__desc" data-i18n="proj.exprule.desc">
+            Клиент для просмотра ленты Rule34 на Kotlin и Compose в стиле M3 Expressive: каскадная сетка 2–4 колонки, Media3 ExoPlayer (GIF/MP4/WebM), умный поиск по тегам, 4 палитры, AMOLED Pure Black и шифрованные API-ключи.
+          </p>
+
+          <div class="chip-row">
+            <span class="m3-chip">Media3 ExoPlayer</span>
+            <span class="m3-chip">AMOLED</span>
+            <span class="m3-chip">Encrypted Keys</span>
+          </div>
+
+          <div class="project-card__actions">
+            <a class="md-btn md-btn--filled md-btn--compact" href="https://semyqofu.github.io/exprule/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="projects.openSite">Открыть сайт</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a class="md-btn md-btn--outlined md-btn--compact" href="https://github.com/semyqofu/Exprule" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About / Philosophy Bento Grid -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section__head">
+        <span class="section__kicker" data-i18n="about.kicker">О подходе</span>
+        <h2 id="about-title" class="section__title" data-i18n="about.title">
+          Зачем и как я всё это делаю
+        </h2>
+      </div>
+
+      <div class="bento-grid">
+        <article class="m3-card m3-card--highlight reveal">
+          <div class="m3-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z"></path>
+            </svg>
+          </div>
+          <h3 class="m3-card__title" data-i18n="about.soulTitle">Для себя, друзей и души</h3>
+          <p class="m3-card__text" data-i18n="about.soulText">
+            Каждый проект начинается с реального желания: удобного дневника без тормозов, живого Matrix-клиента без тяжеловесных обёрток, игры для посиделок или снега на рабочем столе Linux. Без рекламы, трекеров и лишней мишуры.
+          </p>
+        </article>
+
+        <article class="m3-card reveal">
+          <div class="m3-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="m3-card__title" data-i18n="about.m3eTitle">Material 3 Expressive</h3>
+          <p class="m3-card__text" data-i18n="about.m3eText">
+            Тональные поверхности, органические формы, пружинная физика, адаптивные палитры и аккуратный виброотклик — интерфейс должен быть тактильным и приятным.
+          </p>
+        </article>
+
+        <article class="m3-card reveal">
+          <div class="m3-card__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </div>
+          <h3 class="m3-card__title" data-i18n="about.perfTitle">Лёгкость и приватность</h3>
+          <p class="m3-card__text" data-i18n="about.perfText">
+            Нативный C11 на десктопе, чистый Kotlin на Android, шифрование токенов через Android Keystore (AES-256-GCM) и минимум зависимостей.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact / GitHub Banner -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="cta-banner reveal">
+        <div class="cta-banner__info">
+          <span class="section__kicker section__kicker--on-container" data-i18n="cta.kicker">Открытый код</span>
+          <h2 id="cta-title" class="cta-banner__title" data-i18n="cta.title">
+            Заглядывайте в репозитории на GitHub
+          </h2>
+          <p class="cta-banner__text" data-i18n="cta.text">
+            Исходный код, свежие релизы APK и инструкции по сборке живут в моём профиле. Буду рад звёздам, идеям и баг-репортам.
+          </p>
+        </div>
+
+        <div class="cta-banner__actions">
+          <a class="md-btn md-btn--filled md-btn--xl" href="https://github.com/semyqofu" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            <span>github.com/semyqofu</span>
+          </a>
+          <button type="button" class="md-btn md-btn--surface md-btn--xl" id="copyUrlBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyUrlLabel" data-i18n="cta.copyUrl">Копировать ссылку</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="assets/avatar-cookie.png" alt="" width="28" height="28">
+        <span>semyqofu · Material 3 Expressive</span>
+      </div>
+      <div class="site-footer__links">
+        <a href="https://semyqofu.github.io/AliasYou/" target="_blank" rel="noopener noreferrer">Alias You</a>
+        <a href="https://semyqofu.github.io/sswi" target="_blank" rel="noopener noreferrer">SSWI</a>
+        <a href="https://semyqofu.github.io/secuex/" target="_blank" rel="noopener noreferrer">Secuex</a>
+        <a href="https://semyqofu.github.io/exprule/" target="_blank" rel="noopener noreferrer">Exprule</a>
+        <a href="https://semyqofu.github.io/exschool/" target="_blank" rel="noopener noreferrer">Exschool</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MD3 Snackbar for feedback -->
+  <div class="md-snackbar" id="snackbar" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>
