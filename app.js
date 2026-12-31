@@ -9,6 +9,16 @@
 
   const PROJECTS = [
     {
+      id: 'qohub',
+      name: 'qohub',
+      platform: 'android',
+      version: 'v1.0.0',
+      site: 'https://semyqofu.github.io/qohub/',
+      repo: 'https://github.com/semyqofu/qohub',
+      ru: 'Личный магазин Android-приложений с GitHub API и обновлением APK',
+      en: 'Personal Android app store with GitHub API & APK updates',
+    },
+    {
       id: 'aliasyou',
       name: 'Alias You',
       platform: 'android',
@@ -80,10 +90,11 @@
       'projects.kicker': 'Проекты',
       'projects.title': 'Сделано с вниманием к деталям',
       'projects.lead': 'Инструменты для повседневных задач, общения, игр в компании и уютного Linux-десктопа — все с открытым исходным кодом.',
-      'projects.filterAll': 'Все · 5',
-      'projects.filterAndroid': 'Android · 4',
+      'projects.filterAll': 'Все · 6',
+      'projects.filterAndroid': 'Android · 5',
       'projects.filterLinux': 'Linux · 1',
       'projects.openSite': 'Открыть сайт',
+      'proj.qohub.desc': 'Личный магазин Android-приложений с GitHub в дизайне M3 Expressive: живые релизы и APK через GitHub API, локализованная документация RU/EN, отслеживание установленных версий, 4 палитры и AMOLED-режим.',
       'proj.exschool.desc': 'Лёгкий клиент для электронного дневника «Моя школа» (gosuslugi.ru/school) в дизайне M3 Expressive: расписание со свайпами, домашние задания с морфингом карточек, оценки с весами, посещаемость и шифрование сессии AES-256-GCM.',
       'proj.secuex.desc': 'Matrix-клиент на чистом Kotlin без тяжёлого Rust SDK: оптимистичная отправка, экспериментальный Olm/Megolm E2EE, фоновый онлайн и уведомления, свои папки, смена языка без моргания и настроенный LRA-виброотклик.',
       'proj.aliasyou.desc': 'Яркая игра в слова для компании со свайпами и пружинной физикой M3E. Генерирует уникальные колоды через Google Gemini и Сбер GigaChat, либо работает полностью офлайн с базой из 10 000+ слов (RU/EN, 5 уровней).',
@@ -124,10 +135,11 @@
       'projects.kicker': 'Projects',
       'projects.title': 'Built with care for every detail',
       'projects.lead': 'Open-source tools for everyday life, messaging, party games, and a cozy Linux desktop.',
-      'projects.filterAll': 'All · 5',
-      'projects.filterAndroid': 'Android · 4',
+      'projects.filterAll': 'All · 6',
+      'projects.filterAndroid': 'Android · 5',
       'projects.filterLinux': 'Linux · 1',
       'projects.openSite': 'Open site',
+      'proj.qohub.desc': 'Personal Android app store for GitHub projects in M3 Expressive: live releases & APK installer via GitHub API, localized RU/EN docs, installed version tracking, 4 palettes, and AMOLED mode.',
       'proj.exschool.desc': 'Lightweight Android client for the “My School” diary (gosuslugi.ru/school) in M3 Expressive: swipeable schedule, morphing homework cards, weighted grades, attendance, and AES-256-GCM session encryption.',
       'proj.secuex.desc': 'Pure Kotlin Matrix client without a heavy Rust SDK: optimistic sending, experimental Olm/Megolm E2EE, persistent online sync & notifications, custom folders, flicker-free language switching, and tuned LRA haptics.',
       'proj.aliasyou.desc': 'Vibrant party word game with M3E swipe spring physics. Generates unique decks via Google Gemini and Sber GigaChat, or plays fully offline with 10,000+ words (RU/EN, 5 difficulty modes).',
@@ -162,6 +174,7 @@
     'clear',
     'date',
     'echo',
+    'open qohub',
     'open aliasyou',
     'open sswi',
     'open secuex',
@@ -335,13 +348,13 @@
           ['bio', 'Делаю приложения — полезные для себя, друзей и просто для души. Без рекламы и лишней суеты.'],
           ['stack', 'Kotlin, Jetpack Compose, Material 3 Expressive, C11, Wayland / Hyprland'],
           ['focus', 'Нативная скорость, приватность, шифрование и тактильный UI'],
-          ['apps', 'Alias You, SSWI, Secuex, Exprule, Exschool'],
+          ['apps', 'qohub, Alias You, SSWI, Secuex, Exprule, Exschool'],
         ]
       : [
           ['bio', 'Building apps that are genuinely useful — for myself, friends, and simply for the soul. No ads, no clutter.'],
           ['stack', 'Kotlin, Jetpack Compose, Material 3 Expressive, C11, Wayland / Hyprland'],
           ['focus', 'Native speed, privacy, encryption, and tactile UI'],
-          ['apps', 'Alias You, SSWI, Secuex, Exprule, Exschool'],
+          ['apps', 'qohub, Alias You, SSWI, Secuex, Exprule, Exschool'],
         ];
 
     rows.forEach(([k, v]) => {

@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="assets/avatar-cookie.png">
   <link rel="apple-touch-icon" href="assets/avatar-cookie.png">
   <meta property="og:title" content="semyqofu — dev hub">
-  <meta property="og:description" content="Интерактивный терминал whoami и каталог проектов: Alias You, SSWI, Secuex, Exprule и Exschool.">
+  <meta property="og:description" content="Интерактивный терминал whoami и каталог проектов: qohub, Alias You, SSWI, Secuex, Exprule и Exschool.">
   <meta property="og:type" content="website">
   <script>
     try {
@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <!-- Decorative MD3 Expressive backdrop shapes -->
@@ -127,7 +127,7 @@
         <dl class="hero__stats" aria-label="Краткая сводка">
           <div class="stat-pill">
             <dt data-i18n="stats.projectsLabel">Проекты</dt>
-            <dd>5 apps</dd>
+            <dd>6 apps</dd>
           </div>
           <div class="stat-pill">
             <dt data-i18n="stats.stackLabel">Стек</dt>
@@ -237,14 +237,51 @@
         </div>
 
         <div class="filter-bar" role="group" aria-label="Фильтр проектов по платформе">
-          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true" data-i18n="projects.filterAll">Все · 5</button>
-          <button type="button" class="filter-chip" data-filter="android" aria-pressed="false" data-i18n="projects.filterAndroid">Android · 4</button>
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true" data-i18n="projects.filterAll">Все · 6</button>
+          <button type="button" class="filter-chip" data-filter="android" aria-pressed="false" data-i18n="projects.filterAndroid">Android · 5</button>
           <button type="button" class="filter-chip" data-filter="linux" aria-pressed="false" data-i18n="projects.filterLinux">Linux · 1</button>
         </div>
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        <!-- 1. Exschool -->
+        <!-- 1. qohub -->
+        <article class="project-card reveal" data-platform="android" style="--card-accent: var(--accent-qohub);">
+          <div class="project-card__top">
+            <div class="project-icon-wrap">
+              <img src="assets/icons/qohub.svg" alt="Иконка qohub" width="44" height="44" loading="lazy">
+            </div>
+            <div class="project-badges">
+              <span class="m3-chip m3-chip--tonal">Android 7+</span>
+              <span class="m3-chip">v1.0.0</span>
+            </div>
+          </div>
+
+          <h3 class="project-card__title">qohub</h3>
+          <p class="project-card__desc" data-i18n="proj.qohub.desc">
+            Личный магазин Android-приложений с GitHub в дизайне M3 Expressive: живые релизы и APK через GitHub API, локализованная документация RU/EN, отслеживание установленных версий, 4 палитры и AMOLED-режим.
+          </p>
+
+          <div class="chip-row">
+            <span class="m3-chip">GitHub API</span>
+            <span class="m3-chip">Jetpack Compose</span>
+            <span class="m3-chip">APK Updater</span>
+          </div>
+
+          <div class="project-card__actions">
+            <a class="md-btn md-btn--filled md-btn--compact" href="https://semyqofu.github.io/qohub/" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="projects.openSite">Открыть сайт</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+            <a class="md-btn md-btn--outlined md-btn--compact" href="https://github.com/semyqofu/qohub" target="_blank" rel="noopener noreferrer">
+              <span>GitHub</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. Exschool -->
         <article class="project-card reveal" data-platform="android" style="--card-accent: var(--accent-exschool);">
           <div class="project-card__top">
             <div class="project-icon-wrap">
@@ -355,8 +392,8 @@
           </div>
         </article>
 
-        <!-- 4. SSWI (Featured wide card) -->
-        <article class="project-card project-card--wide reveal" data-platform="linux" style="--card-accent: var(--accent-sswi);">
+        <!-- 5. SSWI -->
+        <article class="project-card reveal" data-platform="linux" style="--card-accent: var(--accent-sswi);">
           <div class="project-card__top">
             <div class="project-icon-wrap">
               <img src="assets/icons/sswi.svg" alt="Иконка SSWI" width="44" height="44" loading="lazy">
@@ -522,6 +559,7 @@
         <span>semyqofu · Material 3 Expressive</span>
       </div>
       <div class="site-footer__links">
+        <a href="https://semyqofu.github.io/qohub/" target="_blank" rel="noopener noreferrer">qohub</a>
         <a href="https://semyqofu.github.io/AliasYou/" target="_blank" rel="noopener noreferrer">Alias You</a>
         <a href="https://semyqofu.github.io/sswi" target="_blank" rel="noopener noreferrer">SSWI</a>
         <a href="https://semyqofu.github.io/secuex/" target="_blank" rel="noopener noreferrer">Secuex</a>
@@ -534,6 +572,6 @@
   <!-- MD3 Snackbar for feedback -->
   <div class="md-snackbar" id="snackbar" role="status" aria-live="polite" hidden></div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
